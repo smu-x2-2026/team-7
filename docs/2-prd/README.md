@@ -1,3 +1,4 @@
 # 2. 요구사항 (Day2)
 - `PRD.md`: 문제·타깃·핵심 기능(MoSCoW)·하지 않을 것·성공 기준
 - `context.md`: 제품 컨텍스트 문서 (AI에게 매번 함께 주는 1장)
+[바디101_기획서_7조_최종.pdf](https://github.com/user-attachments/files/36738977/101_._7._.pdf)
