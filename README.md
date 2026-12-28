@@ -19,7 +19,7 @@
 
 ## 링크
 - 첫 화면(Day1, AI 앱 빌더):
-- 배포 URL:
+- 배포 URL: https://daboyeo.oqoq.ai/v/P9KFJ9Em
 - 공유 시트 조 탭:
 
 ## 문서 (날마다 여기에 올립니다)
@@ -41,3 +41,16 @@
 ## 규칙
 - API 키, 비밀번호는 절대 올리지 않습니다. `.env`에만 쓰고, `.env`는 `.gitignore`에 들어 있습니다.
 - 기능 하나 = 브랜치 하나 = PR 하나. `main`에 바로 올리지 않고 PR로 합칩니다(Day4부터).
+
+## 바디101: 해부학 암기 게임
+
+**배포 링크**: https://daboyeo.oqoq.ai/v/P9KFJ9Em
+
+뼈, 근육, 움직임의 이름을 게임으로 외우는 앱이에요. 32단계를 하나씩 깨며 용어 107개를 익혀요.
+
+| 단계 지도 | 단계 시작 | 슬라이스 | 펫 | 랭킹 (예시 기록) |
+|---|---|---|---|---|
+| ![](body101/screenshots/01_map.png) | ![](body101/screenshots/02_stage.png) | ![](body101/screenshots/03_slice.png) | ![](body101/screenshots/04_pet.png) | ![](body101/screenshots/05_ranking.png) |
+
+자세한 설명: [body101/README.md](body101/README.md)
+
