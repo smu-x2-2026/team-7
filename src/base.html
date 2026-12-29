@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>바디101</title>
+<style>
+@@DATA3@@
+:root{--ink:#17324D;--mid:#48637D;--sky:#B5E0F8;--edge:#86C1E4;--deep:#1273BC;--ok:#0B7A55;--bad:#BE2F4A;--line:#D3E3F1}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#CFE4F7;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}h1,h2,h3,.j{font-family:"JuaSub","Jua",sans-serif;font-weight:400;margin:0}
+:focus-visible{outline:3px solid #0E609E;outline-offset:3px}
+.b{border:0;border-radius:18px;padding:12px 14px;background:var(--sky);box-shadow:0 6px 0 var(--edge);margin-bottom:6px;transition:transform .08s,box-shadow .08s,background .15s}
+.b:hover{background:#C5E8FB}.b:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge)}.b:disabled{cursor:default}
+.b.main{background:#2A8ED8;color:#fff;box-shadow:0 6px 0 #1A659F}.b.main:hover{background:#3A9BE3}.b.soft{background:#fff;box-shadow:0 6px 0 #D3E3F1}.b.soft:hover{background:#F3F9FE}
+.b.good{background:#A9E5C6;box-shadow:0 6px 0 #6FC199}.b.wrong{background:#FFC2CB;box-shadow:0 6px 0 #EE8D9C}.b.dim{opacity:.5}
+.w{background:linear-gradient(#fff,#FAFCFF);border-radius:26px;box-shadow:0 9px 22px rgba(59,111,159,.15),inset 0 -5px 8px rgba(219,233,245,.45),inset 0 3px 3px #fff}
+#app{max-width:480px;margin:auto;min-height:100dvh;background:linear-gradient(#E6F2FC,#F8FBFF 60%);box-shadow:0 0 50px rgba(27,75,117,.12)}
+.scr{min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:4px 0 10px}.top h2{font-size:25px}.top .tt{font-size:29px;flex:1}.top .t3{font-size:23px;flex:1}.x{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}.pill{padding:9px 14px;border-radius:20px;font:18px "JuaSub",sans-serif;white-space:nowrap;flex:none}.pill.r{color:#C2453A}.pill.y{color:#0B7A55}.pill+.pill{margin-left:auto}
+.sg{display:flex;gap:4px;flex:1}.sg i{height:9px;flex:1;width:auto;min-width:0;display:block;border-radius:9px;background:#D9E5F0}.sg .o{background:#54C596}.sg .x{background:#F2A6AE}.sg .r{background:#F2B23A}.sg .n{background:#FF8A5C}
+/* 첫 화면 */
+.hm header{position:relative;height:150px;padding:12px 4px 0}.hm h1{font-size:46px;line-height:1}.hm h1 i{font-style:normal;color:#2A8EDB}.hm header p{font-size:22px;line-height:1.35;margin:12px 0 0}.peek{position:absolute;right:14px;bottom:-9px;width:138px;z-index:2;pointer-events:none}.peek svg{width:100%;display:block;overflow:visible}
+.cards{display:grid;gap:13px}.cd{position:relative;overflow:hidden;height:98px;border:0;text-align:left;padding:0 20px;border-radius:26px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 8px 18px rgba(59,111,159,.16),inset 0 -6px 8px rgba(255,255,255,.35),inset 0 3px 3px rgba(255,255,255,.7);transition:transform .1s}.cd:active{transform:scale(.98)}.cd b{font:27px/1.15 "JuaSub",sans-serif}.cd span{font-size:14px;color:#3F5A73}.cd img,.cd svg{position:absolute;mix-blend-mode:multiply;pointer-events:none}
+.c1{background:#D5E8F8}.c1 svg{right:0;top:0;width:158px;height:100%}.c2{background:#FFD9CC}.c2 img{right:0;top:-30px;height:182px;width:auto}.c3{background:#CFF0DF}.c3 svg{right:8px;top:-9px;width:130px;height:124px}.c4{background:#FFE79C}.c4 em{position:absolute;right:20px;font-size:50px;font-style:normal;color:#D99B00}.ct{background:#2A8EDB;color:#fff;height:76px}.ct b{font-size:23px}.ct span{color:#fff}
+.conq{padding:14px 18px;margin:14px 0}.conq b{font-size:19px}.bar{height:13px;background:#E1ECF6;border-radius:9px;overflow:hidden}.conq .bar{margin-top:8px}.bar i{display:block;height:100%;background:#2A8EDB;border-radius:9px}
+.tab{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;flex:none}.tab button{border:0;background:none;padding:12px 0;font:18px "JuaSub",sans-serif;color:#6C8297;border-radius:22px}.tab [aria-current]{color:#1273BC;background:#E6F2FC}.src{font-size:10.5px;line-height:1.45;color:#5F7488;text-align:center;margin:12px 0 0}
+/* 고르기 */
+.o{padding:12px 0}.o h3{font-size:22px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}.o h3 small{font:500 13px system-ui,sans-serif;color:var(--mid)}.chips{display:flex;gap:7px}.chip{flex:1 1 auto;border:0;border-radius:17px;padding:13px 4px;background:linear-gradient(#fff,#F6FAFE);box-shadow:0 5px 12px rgba(59,111,159,.14);color:var(--mid);font-size:15.5px;font-weight:600;white-space:nowrap}.chip[aria-pressed=true]{background:#A9DAF7;color:var(--ink);box-shadow:0 4px 0 #7DBCE2}
+.sf{width:120px;margin:auto}.sf svg{width:100%;display:block}.go{font-family:"JuaSub",sans-serif;font-size:25px;padding:16px;width:100%;flex:none}
+.b{border-radius:24px}.b.main{background:linear-gradient(#3F9FE6,#2787D3);box-shadow:0 6px 0 #1C69A5}.b.hot{background:linear-gradient(#F58A60,#E96C3E);color:#fff;box-shadow:0 6px 0 #BE5029}.b.hot:hover{background:#F0805A}.b.soft{background:#fff;box-shadow:0 5px 12px rgba(59,111,159,.18)}
+/* 문제 */
+.play{height:100dvh;min-height:520px}.hd{text-align:center;padding-bottom:10px}.hd h2{font-size:27px;line-height:1.25}.hd h2 em{font-style:normal;color:var(--deep)}.hd .lb{font-size:14px;color:var(--mid);margin-bottom:2px}
+.card{flex:1;min-height:0;position:relative;overflow:hidden;padding:12px;display:flex}.fig{flex:1;min-width:0;min-height:0;display:grid;place-items:center}.fig>*{width:100%;height:100%;min-height:0;object-fit:contain;display:block}.fig>.big{height:auto;text-align:center;font-size:44px}
+.s2{position:absolute;right:10px;bottom:10px;width:112px;text-align:center;font-size:12px;letter-spacing:-.03em;color:var(--mid);background:#fff;border-radius:16px;padding:5px 5px 6px;box-shadow:0 3px 12px rgba(59,111,159,.28)}.s2 span{white-space:nowrap}.s2 svg{width:100%;aspect-ratio:.82;display:block;border-radius:12px}.card:has(.s2) .fig{padding-right:56px}.card:has(.s2) .fig:has(>img){padding-right:0}.fig>img{object-position:50% 25%}
+.reg{fill:transparent}.reg.hi{fill:#FFD84D;mix-blend-mode:multiply;stroke:none}.reg.go{fill:#6FDDAE;mix-blend-mode:multiply;stroke:none}.reg.no{fill:#FFA3B3;mix-blend-mode:multiply}
+.ctx .reg.hi{stroke:none}.tapb .reg,.tapb .mus{cursor:pointer;pointer-events:all}.tapb .reg:not(.go,.no):hover{fill:#BFE3FB;mix-blend-mode:multiply}.mus image,.tapb>image{pointer-events:none}.mus path{fill:transparent;stroke:none}.tapb .mus:not(.go,.no):hover path{fill:rgba(255,255,255,.28)}.mus.go path{fill:rgba(40,190,125,.62);stroke:#0F7A54;stroke-width:5}.mus.no path{fill:rgba(255,255,255,.5);stroke:#D8435E;stroke-width:4}
+#bot{padding-top:14px;flex:none}.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px}.ans .b{min-height:64px;padding:6px 8px;margin:0;background:linear-gradient(#fff,#F6FAFE);box-shadow:0 7px 16px rgba(59,111,159,.17),inset 0 -4px 6px rgba(219,233,245,.5);font-family:"JuaSub",sans-serif;font-size:20px;line-height:1.15}.ans .b:hover{background:#EDF7FE}.ans.duo .b{min-height:76px}@media(max-width:359px){.ans .b{font-size:17px;padding:6px 4px}}
+.ans .b.good{background:#A9E5C6;box-shadow:0 5px 0 #6FC199}.ans .b.wrong{background:#FFC2CB;box-shadow:0 5px 0 #EE8D9C}
+.tipb{text-align:center;font-size:15px;line-height:1.5;color:var(--mid);padding:4px 6px 10px}.tipb b{color:#6B4232}
+.fb{padding:12px 18px 14px;margin-bottom:12px;font:17px/1.5 "JuaSub",sans-serif}.fb.ok{background:#E9FAF1}.fb.bad{background:#FFF0F2}.fh{display:flex;align-items:center;gap:10px;margin-bottom:5px}.fh .f{width:50px;flex:none}.fh svg{width:100%;display:block}.fh b{font-size:25px;font-weight:400}.fb.ok .fh b,.fb.ok strong{color:var(--ok)}.fb.bad .fh b,.my{color:var(--bad)}.fb.bad strong{color:var(--deep)}.fb strong{font-weight:400}.fh .my{margin-left:auto;font-size:15px;text-align:right}
+.tb{height:12px;background:#E1ECF6;border-radius:9px;overflow:hidden}.tb i{display:block;height:100%;background:#F0A21C;transform-origin:left}
+.mag{position:absolute;z-index:4;left:0;top:0;width:var(--d);height:var(--d);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.mag.mv{cursor:grabbing}.mag.snap{transition:transform .35s}
+.mag{--d:176px}.mag.park{--d:72px}.mag .gl{position:absolute;inset:9%;border-radius:50%;background:#fff;overflow:hidden}.mag .gl svg{width:100%;height:100%;display:block}.mag.park .gl{background:#B5DCF0}.mag.park .gl svg{visibility:hidden}
+.mag .fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 7px rgba(20,50,80,.28));pointer-events:none}.mag .fr .hit{pointer-events:all}.mag .sh{opacity:.38}.mag.park .sh{opacity:.95}
+.mag .tip{position:absolute;left:0;right:0;text-align:center;bottom:104%;white-space:nowrap;font-size:14px;font-weight:700;color:#5B3A2C}.mag:not(.park) .tip{display:none}
+.back{position:absolute;right:10px;bottom:8px;z-index:3;font-size:13px;font-weight:700;padding:8px 12px}
+/* 중간, 결과 */
+.mid{justify-content:center}.box{padding:30px 22px;display:grid;gap:16px;justify-items:center;text-align:center}.box .f{width:128px}.box .f svg{width:100%}.box h2{font-size:34px}.box p{margin:0;font-size:17px;line-height:1.55;color:var(--mid)}
+.end{background:#FFE9A3;text-align:center;overflow:hidden}.end.no{background:#DCEBF8}.end>*{position:relative}.end .ray{position:absolute;inset:0;width:100%;height:100%;fill:#fff;opacity:.42}.end>.f{width:170px;margin:26px auto 0}.end>.f svg{width:100%;display:block}.sts{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:2px}.end h2{font-size:42px;color:#D14F22;margin-top:10px}.end.no h2{color:#1273BC}.end p{margin:4px 0 0;font-size:24px}.sm{font-size:14.5px!important;color:var(--mid);margin:4px 0 10px}
+.nw{margin:16px auto 0;padding:12px 18px;display:flex;align-items:center;gap:14px;text-align:left}.nw b{font-size:20px;display:block}.nw span{font-size:13.5px;color:var(--mid)}.nw .k{border-color:#FFD0BE}
+.btns{display:grid;gap:12px;margin:24px 0 18px}.btns .b{margin-bottom:0}.btns .hot{margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns .soft{font-weight:700;padding:14px 6px}
+.sec{padding:18px;margin:14px 0;text-align:left}.sec h3{font-size:21px;margin-bottom:10px}.ls{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}.ls li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #E6EFF7;padding-bottom:8px}.ls li:last-child{border:0;padding:0}.ls em{font-style:normal;font-weight:700;white-space:nowrap}.ls .y{color:var(--ok)}.ls .n{color:var(--bad)}.ls>li>span{color:var(--mid)}
+/* 성취도 */
+.row{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:14px 18px;border-radius:22px}.row .bar{flex:1}.row b{font-size:19px;width:78px}.row u{text-decoration:none;font-size:18px;min-width:46px;text-align:right}.sc{margin-bottom:4px}
+.stks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:18px 10px;background:linear-gradient(#BFE4FA,#D3F0DF);border-radius:26px}.st{text-align:center;font:13px/1.2 "JuaSub",sans-serif;min-width:0;overflow-wrap:anywhere;letter-spacing:-.02em}.k{width:66px;height:66px;border-radius:50%;margin:0 auto 6px;background:#fff;border:5px solid #fff;box-shadow:0 5px 12px rgba(43,95,143,.24);overflow:hidden;display:grid;place-items:center;font-size:26px;flex:none;color:#C98A00}.nw .k{margin:0}.k svg{width:100%;height:100%;display:block}.k b{font-size:28px}.no>.k{background:rgba(255,255,255,.4);border:3px dashed #fff;box-shadow:none;color:#fff}.st.no{color:#48697F}
+.lnk{border:0;background:none;color:#5F7488;font-size:13.5px;text-decoration:underline;padding:14px;margin-bottom:8px}.soon{padding:34px 20px;text-align:center;margin-bottom:14px}.soon .f{width:120px;margin:0 auto 14px}.soon .f svg{width:100%}.soon h2{font-size:28px}.soon p{color:var(--mid);line-height:1.6;margin:8px 0 0}.me{background:#DDF0FC}.scr .tab{position:sticky;bottom:12px;z-index:5}
+@media(max-height:700px){.play:has(#nx) .hd{display:none}.fb{padding:8px 14px 10px;font-size:15.5px;line-height:1.4;margin-bottom:10px}.fh{margin-bottom:2px}.fh .f{width:40px}.fh b{font-size:21px}.play .go{padding:12px;font-size:22px}.s2{width:88px}.hd h2{font-size:24px}.ans .b{min-height:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+@@DATA58@@
+<script>
+(()=>{"use strict";
+/* 일시정지: 게임이 쓰는 시계와 타이머를 여기서 감싸서, 멈추면 모두 같이 멈춤 */
+const RP=window.performance,VT={on:false,off:0,at:0,q:[],m:new Map(),id:1,an:[]},performance={now:()=>(VT.on?VT.at:RP.now())-VT.off},
+  setTimeout=(f,ms=0,...a)=>{const o={f:()=>f(...a),l:ms,id:VT.id++};VT.m.set(o.id,o);if(!VT.on)vrun(o);return o.id},vrun=o=>{o.t=RP.now();o.h=window.setTimeout(()=>{VT.m.delete(o.id);o.f()},o.l)},
+  clearTimeout=i=>{const o=VT.m.get(i);if(o){window.clearTimeout(o.h);VT.m.delete(i)}},
+  setInterval=(f,ms)=>window.setInterval(()=>{if(!VT.on)f()},ms),
+  requestAnimationFrame=f=>window.requestAnimationFrame(n=>VT.on?VT.q.push(f):f(n-VT.off));
+function freeze(on){if(on===VT.on)return;if(on){VT.at=RP.now();VT.on=true;VT.m.forEach(o=>{window.clearTimeout(o.h);o.l=Math.max(0,o.l-(VT.at-o.t))});VT.an=document.getAnimations().filter(a=>a.playState==="running");VT.an.forEach(a=>a.pause())}
+  else{VT.off+=RP.now()-VT.at;VT.on=false;VT.m.forEach(vrun);VT.an.forEach(a=>{try{if(a.effect&&a.effect.target&&a.effect.target.isConnected)a.play()}catch(e){}});VT.an=[];VT.q.splice(0).forEach(requestAnimationFrame)}}
+const $=id=>document.getElementById(id),app=$("app"),rnd=n=>Math.random()*n|0,shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ── 1. 용어 ── h 한자어, k 한글, e 영어, p 부위(H 머리와 목, T 몸통, U 상지, L 하지) */
+const PART={H:"머리와 목",T:"몸통",U:"상지",L:"하지"},TYPE={bone:"뼈",muscle:"근육",move:"움직임"},KIND={h:"한자어",k:"한글",e:"영어"};
+const T=[];
+/* 뼈: s 앞F/뒤B, half 한쪽만 오려내기, ctx 주변과 함께 보여주기, blind 그림 없음 */
+const b=(id,h,k,e,p,s,o={})=>T.push({id,type:"bone",h,k,e,p,s,...o});
+/* pic: 사진에 안 보여서 따로 그린 뼈, blind: 그림이 없어 이름만 묻는 뼈 */
+b("frontal","전두골","이마뼈","Frontal bone","H","F");b("parietal","두정골","마루뼈","Parietal bone","H","B");b("temporal","측두골","관자뼈","Temporal bone","H","F");b("occipital","후두골","뒤통수뼈","Occipital bone","H","B");
+b("sphenoid","접형골","나비뼈","Sphenoid bone","H","F",{pic:1});b("ethmoid","사골","벌집뼈","Ethmoid bone","H","F",{pic:1});b("maxilla","상악골","위턱뼈","Maxilla","H","F");b("mandible","하악골","아래턱뼈","Mandible","H","F");
+b("zygomatic","관골 (얼굴)","광대뼈","Zygomatic bone","H","F");b("nasal","비골 (얼굴)","코뼈","Nasal bone","H","F");b("lacrimal","누골","눈물뼈","Lacrimal bone","H","F",{pic:1});b("palatine","구개골","입천장뼈","Palatine bone","H","F",{pic:1});
+b("concha","하비갑개","아래코선반뼈","Inferior nasal concha","H","F",{pic:1});b("vomer","서골","보습뼈","Vomer","H","F",{pic:1});
+b("malleus","추골","망치뼈","Malleus","H","F",{blind:1,info:"귓속뼈 셋 중 고막에 붙어 있는 뼈예요."});b("incus","침골","모루뼈","Incus","H","F",{blind:1,info:"귓속뼈 셋 중 가운데 뼈예요."});b("stapes","등골","등자뼈","Stapes","H","F",{blind:1,info:"귓속뼈 셋 중 가장 안쪽 뼈예요. 몸에서 가장 작은 뼈예요."});
+b("hyoid","설골","목뿔뼈","Hyoid bone","H","F",{pic:1,info:"턱 아래 목 앞쪽에 있어요."});
+b("atlas","환추 (C1)","첫째목뼈 (고리뼈)","Atlas (C1)","H","B");b("axis","축추 (C2)","둘째목뼈 (중쇠뼈)","Axis (C2)","H","B");b("cerv37","경추 (C3~C7)","목뼈 (C3~C7)","Cervical vertebrae (C3–C7)","H","B",{info:"5개예요."});
+b("thoracic","흉추","등뼈","Thoracic vertebrae","T","B",{info:"12개예요."});b("lumbar","요추","허리뼈","Lumbar vertebrae","T","B",{info:"5개예요."});b("sacrum","천골","엉치뼈","Sacrum","T","F");b("coccyx","미골","꼬리뼈","Coccyx","T","B");b("sternum","흉골","복장뼈","Sternum","T","F");
+b("rib1","제1늑골","첫째갈비뼈","First rib","T","F");b("ribs","나머지 늑골 (제2~12늑골)","갈비뼈 (2~12번)","Ribs (2nd–12th)","T","F");
+b("clavicle","쇄골","빗장뼈","Clavicle","U","F",{half:1});b("scapula","견갑골","어깨뼈","Scapula","U","B",{half:1});b("humerus","상완골","위팔뼈","Humerus","U","F",{half:1});b("radius","요골","노뼈","Radius","U","F",{half:1,info:"엄지손가락 쪽 뼈예요."});b("ulna","척골","자뼈","Ulna","U","B",{half:1,info:"새끼손가락 쪽 뼈예요."});b("carpals","수근골","손목뼈","Carpals","U","F",{half:1});b("metacarpals","중수골","손허리뼈","Metacarpals","U","F",{half:1});b("phal_h","지골 (손)","손가락뼈","Phalanges (hand)","U","F",{half:1});
+b("ilium","장골","엉덩뼈","Ilium","L","F",{info:"엉덩뼈, 궁둥뼈, 두덩뼈가 합쳐져 볼기뼈가 돼요."});b("ischium","좌골","궁둥뼈","Ischium","L","F",{info:"앉을 때 바닥에 닿는 뼈예요."});b("pubis","치골","두덩뼈","Pubis","L","F",{info:"골반 앞쪽 가운데에서 만나는 뼈예요."});
+b("femur","대퇴골","넙다리뼈","Femur","L","B",{half:1});b("patella","슬개골","무릎뼈","Patella","L","F",{half:1});b("tibia","경골","정강뼈","Tibia","L","F",{half:1,info:"안쪽의 굵은 뼈예요."});b("fibula","비골 (다리)","종아리뼈","Fibula","L","B",{half:1,info:"바깥쪽의 가는 뼈예요."});b("tarsals","족근골","발목뼈","Tarsals","L","F",{half:1});b("metatarsals","중족골","발허리뼈","Metatarsals","L","F",{half:1});b("phal_f","지골 (발)","발가락뼈","Phalanges (foot)","L","F",{half:1});
+const M = (id, ko, en, s, x, y, alt, act, paths, o = {}) => ({ id, ko, en, s, x, y, alt, act, paths, ...o });
+const MUSCLES = [
+  M("iliopsoas","장요근","Iliopsoas","F",352,1075,"엉덩허리근","엉덩관절을 굽혀요.",[[[[328,985],[336,1065],[334,1182]],[[375,1000],[362,1070],[338,1186]],[[428,870],[398,1040],[343,1188]]]]),
+  M("adductors","내전근군","Adductors","F",400,1310,"모음근군","엉덩관절을 모아요.",[[[[404,1145],[372,1220],[350,1310]],[[424,1182],[392,1300],[360,1410]],[[440,1180],[418,1330],[388,1490]]]]),
+  M("quads","대퇴사두근","Quadriceps femoris","F",325,1330,"넙다리네갈래근","무릎을 펴요.",[[[[282,1150],[284,1280],[314,1430],[346,1518]],[[302,1130],[302,1290],[332,1430],[352,1522]]],[[[346,1190],[366,1310],[394,1450],[374,1522]],[[330,1190],[346,1310],[366,1440],[364,1524]]],[[[312,1085],[300,1270],[330,1420],[352,1522]],[[330,1090],[354,1270],[366,1420],[366,1524]]]]),
+  M("rectus","복직근","Rectus abdominis","F",422,900,"배곧은근","몸통을 앞으로 굽혀요.",[[[[384,705],[392,850],[404,1000],[438,1128]],[[448,735],[449,850],[449,1000],[449,1132]]]],{cuts:[.2,.38,.56]}),
+  M("oblique","외복사근","External oblique","F",348,850,"배바깥빗근","몸통을 옆으로 굽히고 반대쪽으로 돌려요.",[[[[326,690],[358,742],[388,800]],[[303,765],[345,850],[394,935]],[[310,840],[342,925],[400,1010]],[[322,885],[318,930],[312,975]]]]),
+  M("biceps","상완이두근","Biceps brachii","F",250,760,"위팔두갈래근","팔꿈치를 굽혀요.",[[[[254,600],[230,720],[212,830],[210,918]],[[274,600],[274,720],[248,835],[219,918]]]]),
+  M("pec","대흉근","Pectoralis major","F",365,620,"큰가슴근","팔을 몸 앞쪽으로 모아요.",[[[[345,534],[305,568],[258,622]],[[436,548],[345,588],[256,632]],[[436,640],[345,650],[256,642]],[[424,712],[340,696],[258,652]]]]),
+  M("deltoid","삼각근","Deltoid","F",246,600,"어깨세모근","팔을 옆으로 벌려요.",[[[[258,522],[220,572],[216,635],[238,708]],[[300,520],[258,585],[242,645],[243,710]],[[345,528],[306,590],[268,650],[247,708]]]],{back:[[[[1338,572],[1392,632],[1442,706]],[[1385,540],[1430,610],[1448,710]],[[1424,524],[1464,592],[1452,706]]]]}),
+  M("scm","흉쇄유돌근","Sternocleidomastoid","F",410,475,"목빗근","목을 앞으로 굽히고 고개를 반대쪽으로 돌려요.",[[[[386,405],[404,465],[424,530]],[[399,418],[424,468],[446,535]]]]),
+  M("flexors","전완 굴곡근군","Forearm flexors","F",212,980,"아래팔 굽힘근군","손목을 손바닥 쪽으로 굽혀요.",[[[[234,885],[196,965],[166,1050],[160,1122]],[[262,874],[240,965],[208,1050],[184,1122]]]]),
+  M("tibant","전경골근","Tibialis anterior","F",356,1720,"앞정강근","발목을 발등 쪽으로 당겨요.",[[[[330,1600],[338,1720],[362,1870],[388,1988]],[[360,1606],[374,1720],[378,1870],[397,1988]]]]),
+  M("erector","척추기립근","Erector spinae","B",1262,925,"척추세움근","허리를 뒤로 펴요.",[[[[1235,1085],[1237,920],[1238,700],[1238,545]],[[1262,1030],[1290,910],[1282,700],[1264,545]]]]),
+  M("soleus","가자미근","Soleus","B",1354,1800,"","장딴지근보다 깊은 곳에 있어요. 발뒤꿈치를 들어 올려요.",[[[[1264,1625],[1258,1790],[1284,1900],[1296,2015]],[[1360,1625],[1372,1790],[1332,1900],[1308,2015]]]]),
+  M("gastroc","비복근","Gastrocnemius","B",1338,1670,"장딴지근","종아리 겉에 있어요. 발뒤꿈치를 들어 올리고 무릎 굽힘을 도와요.",[[[[1272,1530],[1252,1680],[1284,1800],[1296,2015]],[[1313,1575],[1313,1690],[1306,1800],[1302,2015]]],[[[1315,1575],[1313,1690],[1306,1800],[1302,2015]],[[1355,1530],[1368,1670],[1330,1790],[1307,2015]]]]),
+  M("hams","햄스트링","Hamstrings","B",1345,1370,"넙다리뒤근육","무릎을 굽히고 엉덩관절을 펴요.",[[[[1284,1195],[1284,1330],[1270,1470],[1277,1602]],[[1306,1195],[1326,1330],[1304,1460],[1285,1602]]],[[[1306,1195],[1326,1330],[1338,1460],[1352,1604]],[[1332,1200],[1378,1330],[1370,1460],[1362,1604]]]]),
+  M("glutmed","중둔근","Gluteus medius","B",1374,1022,"중간볼기근","엉덩관절을 옆으로 벌려요.",[[[[1298,985],[1340,1060],[1388,1130]],[[1345,962],[1374,1040],[1396,1125]],[[1386,1000],[1404,1060],[1403,1125]]]]),
+  M("glutmax","대둔근","Gluteus maximus","B",1318,1130,"큰볼기근","엉덩관절을 뒤로 펴요.",[[[[1284,995],[1348,1060],[1396,1165]],[[1256,1060],[1326,1130],[1392,1215]],[[1244,1120],[1306,1200],[1380,1262]]]]),
+  M("triceps","상완삼두근","Triceps brachii","B",1450,755,"위팔세갈래근","팔꿈치를 펴요.",[[[[1412,618],[1414,725],[1438,825],[1446,888]],[[1450,620],[1478,725],[1478,825],[1460,888]]]]),
+  M("lats","광배근","Latissimus dorsi","B",1350,790,"넓은등근","팔을 뒤로 당겨요.",[[[[1236,705],[1320,682],[1408,632]],[[1262,820],[1346,755],[1410,642]],[[1292,905],[1368,815],[1414,652]],[[1330,960],[1392,825],[1418,658]]]]),
+  M("trap","승모근","Trapezius","B",1275,590,"등세모근","어깨를 으쓱 올려요. 아래쪽 섬유는 내려요.",[[[[1236,362],[1262,470],[1392,526]],[[1230,480],[1296,522],[1402,538]],[[1230,640],[1290,592],[1350,562]],[[1230,840],[1272,705],[1324,588]]]]),
+  M("extensors","전완 신전근군","Forearm extensors","B",1514,975,"아래팔 폄근군","손목을 손등 쪽으로 젖혀요.",[[[[1462,892],[1486,980],[1504,1050],[1512,1118]],[[1492,868],[1526,960],[1540,1050],[1536,1118]]]])
+];
+/* 움직임: ok = 정답으로 인정하는 근육(첫 번째가 대표), v = 그림 방향, a→b = 자세 */
+@@MOVES@@
+
+const MP={scm:"H",rectus:"T",oblique:"T",erector:"T",pec:"U",deltoid:"U",biceps:"U",flexors:"U",trap:"U",lats:"U",triceps:"U",extensors:"U"};
+/* 3차원 해부학 자료로 그린 그림. c: 크게 보는 그림, o: 몸 위에 얹는 그림, x: 서로 겹치는 근육 */
+@@DATA131@@
+const MX=(id,ko,alt,en,p,s,act)=>{MUSCLES.push({id,ko,alt,en,s,act});MP[id]=p};
+MX("masseter","교근","깨물근","Masseter","H","F","턱을 다물어 음식을 씹어요.");
+MX("temporalis","측두근","관자근","Temporalis","H","F","턱을 다물고 뒤로 당겨요.");
+MX("scalenes","사각근","목갈비근","Scalenes","H","F","목을 옆으로 굽히고, 숨을 들이쉴 때 위쪽 갈비뼈를 올려요.");
+MX("splenius","두판상근","머리널판근","Splenius capitis","H","B","머리를 뒤로 젖히고 같은 쪽으로 돌려요.");
+MX("intoblique","내복사근","배속빗근","Internal oblique","T","F","몸통을 옆으로 굽히고 같은 쪽으로 돌려요.");
+MX("transabd","복횡근","배가로근","Transversus abdominis","T","F","배를 조여 배 속 압력을 높여요.");
+MX("diaphragm","횡격막","가로막","Diaphragm","T","F","아래로 내려가면서 숨을 들이쉬게 해요.");
+MX("intercost","외늑간근","바깥갈비사이근","External intercostals","T","F","갈비뼈를 올려 숨을 들이쉬게 도와요.");
+MX("ql","요방형근","허리네모근","Quadratus lumborum","T","B","허리를 옆으로 굽히고 골반을 들어 올려요.");
+MX("pecmin","소흉근","작은가슴근","Pectoralis minor","U","F","어깨뼈를 앞쪽 아래로 당겨요.");
+MX("serratus","전거근","앞톱니근","Serratus anterior","U","F","어깨뼈를 앞으로 내밀고 위로 돌려요.");
+MX("rhomboids","능형근","마름근","Rhomboids","U","B","어깨뼈를 등뼈 쪽으로 모아요.");
+MX("supraspin","극상근","가시위근","Supraspinatus","U","B","팔을 옆으로 벌리기 시작할 때 일해요.");
+MX("infraspin","극하근","가시아래근","Infraspinatus","U","B","팔을 바깥쪽으로 돌려요.");
+MX("subscap","견갑하근","어깨밑근","Subscapularis","U","F","팔을 안쪽으로 돌려요.");
+MX("sartorius","봉공근","넙다리빗근","Sartorius","L","F","엉덩관절을 굽히고 벌리며 바깥으로 돌리고, 무릎을 굽혀요.");
+MX("tfl","대퇴근막장근","넙다리근막긴장근","Tensor fasciae latae","L","F","엉덩관절을 굽히고 벌리며 안쪽으로 돌려요.");
+MX("piriformis","이상근","궁둥구멍근","Piriformis","L","B","엉덩관절을 바깥으로 돌려요.");
+MX("fiblong","장비골근","긴종아리근","Fibularis longus","L","F","발바닥을 바깥쪽으로 돌리고 발목을 발바닥 쪽으로 굽혀요.");
+/* 정답은 아니지만 그 움직임을 돕는 근육: 헷갈리지 않게 보기에서 뺌 */
+@@HELP@@
+MUSCLES.forEach(m=>T.push({id:m.id,type:"muscle",h:m.id==="soleus"?"":m.ko,k:m.alt||m.ko,e:m.en,p:MP[m.id]||"L",s:m.s,info:m.act}));
+
+MOVES.forEach(m=>T.push({id:m.id,type:"move",h:m.h,k:m.ko,e:m.en,p:m.p,ok:m.ok,...(m.info?{info:m.info}:{})}));
+/* 귓속뼈: 그림이 있으면(build.py의 OSS) 다른 뼈처럼 그림 문제로 */
+if(window.B3.malleus)T.forEach(t=>{if(t.blind){delete t.blind;t.pic=t.oss=1;window.BX[t.id]=[13,35,580]}});
+const by=id=>T.find(t=>t.id===id),nm=(t,k)=>t[k]||t.k||t.h,all3=t=>[t.h,t.k,t.e].filter(Boolean).join(" · "),say=t=>{const L=[["한자어",t.h],["한글",t.k],["영어",t.e]].filter(x=>x[1]),w=L[L.length-1][1].replace(/ *\(.*?\)/g,"");return L.map(x=>`${x[0]}로는 <strong>${x[1]}</strong>`).join(", ")+(/(bone|[mnl]|le|rib)$/.test(w)?"이라고":"라고")+" 해요."};
+/* ── 2. 저장 ── */
+const LV={basic:{n:"기본",pass:80,mix:[30,25,25]},mid:{n:"중급",pass:90,mix:[50,20,10]},perfect:{n:"완벽",pass:100,mix:[60,20,0]}},KEY=location.hash==="#demo"?"body101_admin":"body101_v1";
+let S={parts:["H","T","U","L"],types:["bone","muscle","move"],kinds:["h","k","e"],lv:"basic",n:40},H={},R=null,G=0;
+try{const d=JSON.parse(localStorage[KEY]||"{}");S={...S,...d.S};H=d.H||{};R=d.R||null;G=d.G||0}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify({S,H,R,G})}catch(e){}};
+const pool=()=>T.filter(t=>S.parts.includes(t.p)&&S.types.includes(t.type)),isAll=()=>S.parts.length===4&&S.types.length===3,conquered=()=>T.filter(t=>H[t.id]&&H[t.id].last===1).length;
+const scope=s=>`${s.parts.length===4?"온몸":s.parts.map(p=>PART[p]).join(", ")} · ${s.types.map(t=>TYPE[t]).join(", ")}`;
+/* ── 3. 그림 ── */
+const cat = (p, t) => { // 부드러운 곡선 보간
+  const n = p.length - 1, f = Math.min(t * n, n - 1e-6), i = Math.max(0, Math.floor(f)), u = f - i;
+  const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(n, i + 2)];
+  return [0, 1].map((k) => .5 * (2*b[k] + (c[k]-a[k])*u + (2*a[k]-5*b[k]+4*c[k]-d[k])*u*u + (3*b[k]-a[k]-3*c[k]+d[k])*u*u*u));
+};
+const line = (pts) => pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
+let defs = "", gid = 0;
+function musclePart(strands, cuts) {
+  const at = (u, v) => cat(strands.map((s) => cat(s, u)), v), N = 16, R = [...Array(N + 1).keys()].map((i) => i / N);
+  const w = Math.hypot(...[0, 1].map((k) => at(.5, 0)[k] - at(.5, 1)[k])), nf = Math.max(5, Math.min(20, Math.round(w / 5)));
+  const shape = "M" + line([...R.map((u) => at(u, 0)), ...R.map((v) => at(1, v)), ...R.map((u) => at(1 - u, 1)), ...R.map((v) => at(0, 1 - v))]) + "Z";
+  const a = at(0, .5), b = at(1, .5), g = "mg" + gid++;
+  defs += `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#E9CFC6"/><stop offset=".1" stop-color="#C4574E"/><stop offset=".5" stop-color="#B2413B"/><stop offset=".84" stop-color="#C4574E"/><stop offset="1" stop-color="#EFDDD5"/></linearGradient>`;
+  let s = `<path d="${shape}" fill="url(#${g})" stroke="#6E2426" stroke-width="1.8" stroke-linejoin="round"/>`;
+  for (let i = 1; i < nf; i++) {
+    const v = i / nf, light = i % 3 === 0;
+    s += `<path d="M${line(R.slice(1, -1).map((u) => at(u, v)))}" fill="none" stroke="${light ? "#F0B1A4" : "#7C2628"}" stroke-width="${light ? 1.5 : 1.1}" opacity="${light ? .6 : .42}"/>`;
+  }
+  (cuts || []).forEach((u) => { s += `<path d="M${line(R.map((v) => at(u, v)))}" fill="none" stroke="#F1DCD3" stroke-width="5"/>`; });
+  return s;
+}
+
+/* 움직임 그림: 관절 각도로 그리는 작은 사람 */
+const D = Math.PI / 180, dir = (t, l) => [Math.sin(t * D) * l, Math.cos(t * D) * l], add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+
+$("defs").innerHTML=defs;
+const url=(()=>{const[m,d]=window.SKELETON_PLATE.split(","),a=atob(d),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m.slice(5,m.indexOf(";"))}))})();
+const img=new Image(),SIDE={F:"62 172 782 1956",B:"836 172 782 1956"},AX={F:452,B:1228};
+function geo(t){if(t.g)return t.g;const ax=AX[t.s],lo=t.s==="F"?0:840,hi=lo+840,x0=t.half?(t.s==="F"?0:ax):lo,x1=t.half?(t.s==="F"?ax:1680):hi;let d="",A=1e9,B=-1e9,C=1e9,D=-1e9;
+  for(const m of window.BONE_REGIONS[t.id].matchAll(/M(\d+) (\d+)l([^z]*)z/g)){let x=+m[1],y=+m[2];const v=(m[3].match(/-?\d+/g)||[]).map(Number),P=[[x,y]];for(let i=0;i+1<v.length;i+=2){x+=v[i];y+=v[i+1];P.push([x,y])}const Q=P.filter(p=>p[0]>=x0&&p[0]<=x1);if(!Q.length)continue;d+=m[0];for(const p of Q){A=Math.min(A,p[0]);B=Math.max(B,p[0]);C=Math.min(C,p[1]);D=Math.max(D,p[1])}}
+  return t.g={d,x0,x1,x:A,y:C,w:B-A,h:D-C}}
+const IMG=s=>`<image href="${url}" x="0" y="0" width="1680" height="2240" preserveAspectRatio="none" style="clip-path:inset(${s==="F"?"0 49.6% 0 0":"0 0 0 50.3%"})"/>`;
+const reg=(id,c)=>`<path class="reg ${c||""}" data-t="${id}" fill-rule="evenodd" d="${window.BONE_REGIONS[id]}"/>`;
+const blob=b=>{const a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:b.startsWith("UklG")?"image/webp":"image/avif"}))},M3=window.M3,MU={},pic=(k,b)=>MU[k]=MU[k]||blob(b);
+const MBOX=`0 0 ${M3.W} ${M3.H}`,MAPI=s=>`<image href="${pic("m"+s,M3["m"+s])}" width="${M3.W}" height="${M3.H}"/>`;
+const mus=(id,c)=>{const o=M3.o[id];return`<g class="mus ${c||""}" data-t="${id}"><image href="${pic("o"+id,o[4])}" x="${o[0]}" y="${o[1]}" width="${o[2]}" height="${o[3]}"/><path d="${o[5]}"/></g>`};
+/* 움직임 그림: 멈춘 바탕 한 장 위에 움직이는 부분만 장면별로 바꿔 보여줌 */
+const MV=window.MV,mvm=id=>MOVES.find(m=>m.id===id),mvf=(v,i)=>{const j=v[5][i%v[5].length];return`${j%v[4]*v[2]} ${(j/v[4]|0)*v[3]} ${v[2]} ${v[3]}`};
+function mvs(id){const m=mvm(id),v=MV.s[m.s],n=Math.max(...v[5])+1,sp=`<svg x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" viewBox="${mvf(v,m.a)}"><image href="${pic("w"+m.s,v[7])}" width="${v[4]*v[2]}" height="${Math.ceil(n/v[4])*v[3]}"/></svg>`;return`<svg class="mv" viewBox="0 0 ${MV.W} ${MV.H}" data-mv="${id}" aria-label="움직임 그림">${v[6]?`<image href="${pic("z"+m.s,v[6])}" width="${MV.W}" height="${MV.H}"/>`:""}<g opacity=".28">${sp}</g><g>${sp}</g></svg>`}
+function shape(t){ // 문제에 크게 나오는 그림
+  if(t.type==="move")return mvs(t.id);if(window.B3[t.id])return`<img src="${pic("b"+t.id,window.B3[t.id])}" class="mv" width="600" height="650" draggable="false" alt="노랗게 표시한 뼈">`;
+  if(t.type==="muscle"||t.pic){const c=M3.c[t.id];return`<img src="${pic("c"+t.id,c[2])}" width="${c[0]}" height="${c[1]}" draggable="false" alt="${t.pic?"노랗게 표시한 뼈":"뼈 위에 빨갛게 표시한 근육"}">`}
+  const g=geo(t);{ // 뼈만 잘라 늘리면 흐려지므로 주변과 함께 보여주고 색으로 표시
+    let W=Math.max(280,g.w+90),H=Math.max(280,g.h+90),x=g.x+g.w/2-W/2,y=g.y+g.h/2-H/2;
+    if(["carpals","metacarpals","phal_h"].includes(t.id)){x=30;y=1085;W=230;H=240}
+    if(["tarsals","metatarsals","phal_f"].includes(t.id)){x=235;y=1890;W=240;H=240}
+    if(t.p==="H"&&g.y<460){x=AX[t.s]-150;y=165;W=300;H=t.id==="cerv37"||t.id==="atlas"||t.id==="axis"?360:300}
+    return`<svg class="ctx" viewBox="${x} ${y} ${W} ${H}" aria-label="노랗게 칠한 뼈">${IMG(t.s)}${reg(t.id,"hi")}</svg>`}}
+const side=(s,x)=>{const[a,b,c,d]=SIDE[s].split(" ");return`<svg x="${a}" y="${b}" width="${c}" height="${d}" viewBox="${SIDE[s]}">${x}</svg>`}; /* 앞모습과 뒷모습이 섞여 보이지 않게 자름 */
+const ZR={H:[0,.3],T:[0,.62],U:[0,.62],L:[.4,1],P:[.24,.74]},PEL=["iliopsoas","glutmax","glutmed","piriformis","tfl","ilium","ischium","pubis","sacrum","coccyx"];
+function zone(t,x,y,w,h){const[a,b]=ZR[PEL.includes(t.id)?"P":t.p],H=(b-a)*h,W=H*.82;return`${x+w/2-W/2} ${y+a*h} ${W} ${H}`}
+const mini=t=>t.type==="muscle"?`<svg viewBox="${zone(t,0,0,M3.W,M3.H)}" aria-label="몸에서의 위치">${MAPI(t.s)}${mus(t.id)}</svg>`:`<svg viewBox="${zone(t,...SIDE[t.s].split(" ").map(Number))}" aria-label="몸에서의 위치">${IMG(t.s)}${t.pic?`<circle cx="${t.oss?378:452}" cy="${t.id==="hyoid"?430:t.oss?318:312}" r="${t.id==="hyoid"?46:t.oss?38:78}" fill="#FFD84D" fill-opacity=".45" stroke="#E0A100" stroke-width="12"/>`:side(t.s,reg(t.id,"hi"))}</svg>`;
+const vis=(id,s)=>new RegExp(s==="F"?"M([0-7]?\\d?\\d|8[0-3]\\d) ":"M(8[4-9]\\d|9\\d\\d|1\\d{3}) ").test(window.BONE_REGIONS[id]);
+const bodyTap=(t,c)=>t.type==="muscle"?`<svg class="tapb" id="tapb" viewBox="${MBOX}" aria-label="몸에서 위치 고르기">${MAPI(t.s)}${(c||[t.id]).map(id=>mus(id,"cand")).join("")}</svg>`:`<svg class="tapb" id="tapb" viewBox="${SIDE[t.s]}" aria-label="몸에서 위치 고르기">${IMG(t.s)}${t.type==="bone"?T.filter(x=>x.type==="bone"&&!x.pic&&!x.blind&&window.BONE_REGIONS[x.id]&&vis(x.id,t.s)).map(x=>reg(x.id)).join("").replace(/^[^]*$/,m=>side(t.s,m)):""}</svg>`;
+function after(){}
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+/* ── 4. 문제 뽑기 ── */
+const pick=(a,n)=>shuffle(a).slice(0,n);
+function terms(n){ // 새 용어, 틀린 용어, 복습을 난이도 비율로 섞고 종류별로 고르게
+  const P=pool(),mix=LV[S.lv].mix,out=[],q=Math.ceil(n/S.types.length);
+  const g={n:shuffle(P.filter(t=>!H[t.id])),w:shuffle(P.filter(t=>H[t.id]&&H[t.id].last!==1)),r:shuffle(P.filter(t=>H[t.id]&&H[t.id].last===1))},cnt={bone:0,muscle:0,move:0};
+  const take=(a,m,cap)=>{for(let i=0;i<a.length&&m>0&&out.length<n;){const t=a[i];if(cap&&cnt[t.type]>=q){i++;continue}a.splice(i,1);out.push(t);cnt[t.type]++;m--}};
+  [g.n,g.w,g.r].forEach((a,i)=>take(a,Math.round(n*mix[i]/80),1));[g.w,g.n,g.r].forEach(a=>take(a,n,1));[g.w,g.n,g.r].forEach(a=>take(a,n));return out}
+function kindsOf(t){const k=S.kinds.filter(x=>t[x]);return k.length?k:["k"]}
+function question(t,k){
+  let q;if(t.blind)q="pair";else if(t.pic)q="name";else if(t.type==="move")q=t.ok[0]&&Math.random()<.5?"who":"move";else q=Math.random()<.28?"where":"name";
+  return{t:t.id,k,q,...options(t,k,q,4)}}
+function options(t,k,q,n){
+  if(q==="where"){if(t.type!=="muscle")return{};let c=[],bs=-1;const M=T.filter(x=>x.type==="muscle"&&x.s===t.s&&x.id!==t.id);for(let i=0;i<60&&bs<(M.length>5?64:99);i++){const o=[t.id],P=shuffle(M),add=a=>{for(const x of a)if(o.length<6&&o.every(y=>!M3.x[y].includes(x.id)&&!M3.x[x.id].includes(y)))o.push(x.id)};add(P.filter(x=>x.p===t.p).slice(0,2+i%3));add(P);const z=o.length*10+o.filter(x=>by(x).p===t.p).length+Math.random();if(z>bs){bs=z;c=o}}return{c:shuffle(c)}} /* 서로 안 겹치는 근육만 후보로 */
+  if(q==="who"){const good=by(pick(t.ok,1)[0]),c=T.filter(x=>x.type==="muscle"&&!t.ok.includes(x.id)&&!(HELP[t.id]||[]).includes(x.id)),inn=x=>x.p===t.p?2:S.parts.includes(x.p)?1:0,bad=shuffle(c).sort((x,y)=>inn(y)-inn(x)).slice(0,n-1);return{a:good.id,o:shuffle([good,...bad]).map(x=>x.id)}}
+  const near=shuffle(T.filter(x=>x.type===t.type&&x.id!==t.id&&x.p===t.p)),far=shuffle(T.filter(x=>x.type===t.type&&x.id!==t.id&&x.p!==t.p)),seen=[nm(t,k)],o=[];
+  far.sort((x,y)=>S.parts.includes(y.p)-S.parts.includes(x.p));for(const x of[...near,...far]){if(o.length===n-1)break;const y=nm(x,k);if(!seen.includes(y)){seen.push(y);o.push(x)}}
+  return{a:t.id,o:shuffle([t,...o]).map(x=>x.id)}}
+/* 같은 용어가 이어지지 않게 섞기: 남은 횟수가 많은 것부터, 최근에 나온 것은 피해서 */
+let lastT=[];
+function mix(L){let b=null,bs=1e9;for(let i=0;i<60&&bs;i++){const o=mix1(L),R=[...lastT,...o],z=lastT.length,s=o.reduce((a,x,j)=>a+(R[z+j-1]===x?20:0)+(R[z+j-2]===x?1:0),0);if(s<bs){bs=s;b=o}}return b}
+function mix1(L){const c={},o=[];L.forEach(x=>c[x]=(c[x]||0)+1);const ids=()=>Object.keys(c).filter(x=>c[x]);while(o.length<L.length){const R=[...lastT,...o];let q=[];for(let g=3;g>=0&&!q.length;g--)q=ids().filter(x=>!g||!R.slice(-g).includes(x));const m=Math.max(...q.map(x=>c[x])),x=pick(q.filter(x=>c[x]>=m-(m>2?0:1)),1)[0];c[x]--;o.push(x)}return o}
+/* 전에 낸 문제와 물음, 이름 종류, 보기가 모두 같지 않게 */
+const asked={};
+function fresh(id,make){const u=asked[id]=asked[id]||[],set=q=>(q.o||[]).filter(x=>x!==id).sort().join();let best=null,bs=1e9;for(let i=0;i<60&&bs;i++){const q=make(),s=u.reduce((a,p,j)=>a+(p.k+p.q===q.k+q.q?(set(p)===set(q)?9:1)*(j===u.length-1?3:1):0),0);if(s<bs){bs=s;best=q}}u.push(best);if(u.length>6)u.shift();lastT=[...lastT,id].slice(-3);return best}
+function begin(only){
+  const n=S.n===101&&isAll()?101:40;let base=only?shuffle(only.map(by)):terms(n),list=[...base];
+  if(!only){const P=shuffle(pool());for(let i=0;list.length<n;i++)list.push(P[i%P.length])} // 범위가 좁으면 다른 이름, 다른 방식으로 다시 묻기
+  // 고른 이름 종류(한자어, 한글, 영어)가 한쪽으로 쏠리지 않게, 적게 나온 종류부터 번갈아 냄
+  const order=[...shuffle(list.slice(0,base.length)),...shuffle(list.slice(base.length))],cnt={h:0,k:0,e:0},used={};
+  const Q=mix(order.map(t=>t.id)).map(by).map(t=>{const u=used[t.id]=used[t.id]||[],ks=shuffle(kindsOf(t)).sort((a,b)=>u.filter(x=>x===a).length-u.filter(x=>x===b).length||cnt[a]-cnt[b]),k=ks[0];u.push(k);cnt[k]++;return question(t,k)});
+  R={s:JSON.parse(JSON.stringify(S)),Q,i:0,res:[],rev:null,prac:!!only};draw()}
+/* ── 5. 화면 ── */
+function buddy(mood, hands) {
+  const I = "#24435F", eye = {
+    idle: `<ellipse cx="93" cy="82" rx="15" ry="17" fill="${I}"/><ellipse cx="147" cy="82" rx="15" ry="17" fill="${I}"/><circle cx="98" cy="75" r="5.5" fill="#fff"/><circle cx="152" cy="75" r="5.5" fill="#fff"/><circle cx="88" cy="89" r="2.6" fill="#fff"/><circle cx="142" cy="89" r="2.6" fill="#fff"/>`,
+    happy: `<path d="M78 87q15-21 30 0M132 87q15-21 30 0" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`,
+    sad: `<ellipse cx="93" cy="85" rx="13" ry="14" fill="${I}"/><ellipse cx="147" cy="85" rx="13" ry="14" fill="${I}"/><circle cx="97" cy="80" r="4.5" fill="#fff"/><circle cx="151" cy="80" r="4.5" fill="#fff"/><path d="M76 66l20-7M164 66l-20-7" stroke="${I}" stroke-width="4.5" stroke-linecap="round"/>`,
+    hint: `<ellipse cx="93" cy="82" rx="15" ry="17" fill="${I}"/><circle cx="98" cy="75" r="5.5" fill="#fff"/><circle cx="88" cy="89" r="2.6" fill="#fff"/><path d="M133 86q14-15 28 0" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`
+  }[mood];
+  const mouth = mood === "sad" ? `<path d="M110 128q10-9 20 0" fill="none" stroke="${I}" stroke-width="4.5" stroke-linecap="round"/>` : mood === "happy" ? `<path d="M103 116h34q-2 17-17 17t-17-17z" fill="${I}"/><path d="M111 116h18v5h-18z" fill="#fff"/>` : `<path d="M106 118q14 12 28 0" fill="none" stroke="${I}" stroke-width="4.5" stroke-linecap="round"/>`;
+  const hand = (x) => [0, 17, 34].map((d) => `<rect x="${x + d}" y="${132 - (d === 17 ? 4 : 0)}" width="15" height="${34 + (d === 17 ? 4 : 0)}" rx="7.5" fill="#fff" stroke="${I}" stroke-width="4"/>`).join("");
+  return `<svg viewBox="0 0 240 ${hands ? 172 : 156}"><path d="M120 10c42 0 70 27 70 66 0 20-8 33-20 41v12c0 14-10 22-24 22H94c-14 0-24-8-24-22v-12C58 109 50 96 50 76c0-39 28-66 70-66z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><path d="M66 60q8-28 38-34" fill="none" stroke="#DCEEFB" stroke-width="8" stroke-linecap="round"/><ellipse cx="74" cy="106" rx="10" ry="6.5" fill="#FFB9C6"/><ellipse cx="166" cy="106" rx="10" ry="6.5" fill="#FFB9C6"/>${eye}<path d="M120 98q-7 5-4 9 2 2 4-1 2 3 4 1 3-4-4-9z" fill="${I}"/>${mouth}${hands ? hand(14) + hand(177) : ""}</svg>`;
+}
+
+let locked=false,timer=0,left=0;
+const need=()=>Math.ceil(R.Q.length*LV[R.s.lv].pass/100),lost=()=>R.res.filter(x=>x==="x").length;
+const FULL={parts:PART,types:TYPE,kinds:KIND},full=k=>S[k].length===Object.keys(FULL[k]).length;
+function chips(key,obj,multi){const all=multi&&full(key);return(multi?`<button class="chip" data-set="${key}" data-v="*" aria-pressed="${all}">${key==="parts"?"온몸":"모두"}</button>`:"")+Object.entries(obj).map(([k,v])=>`<button class="chip" data-set="${key}" data-v="${k}" aria-pressed="${multi?!all&&S[key].includes(k):String(S[key])===k}">${v}</button>`).join("")}
+const tabs=n=>`<nav class="tab w">${[["home","홈"],["rec","성취도"],["rank","순위"]].map(([k,v])=>`<button data-tab="${k}" ${k===n?'aria-current="page"':""}>${v}</button>`).join("")}</nav>`;
+const cnt=ty=>T.filter(t=>t.type===ty).length;
+let view="home",kind="all";
+function home(){
+  clearInterval(timer);view="home";const c=conquered(),can=R&&R.i<R.Q.length&&!R.done;
+  app.innerHTML=`<div class="scr hm"><header><h1>바디<i>101</i></h1><p class="j">오늘은 어떤 걸 공부할까요?</p><div class="peek" aria-hidden="true">${buddy("idle",true)}</div></header>
+  <div class="cards">${can?`<em class="tri" aria-hidden="true"></em><button class="cd ct" id="cont"><b>이어서 하기</b><span>${R.i} / ${R.Q.length}까지 풀었어요</span></button>`:""}
+  <em class="tri" aria-hidden="true"></em><button class="cd c1" data-go="bone"><b>뼈</b><span>${cnt("bone")}개</span><svg viewBox="28 1090 225 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${IMG("F")}${reg("carpals","hi")}</svg></button>
+  <em class="tri" aria-hidden="true"></em><button class="cd c2" data-go="muscle"><b>근육</b><span>${cnt("muscle")}개</span><img src="${pic("cdeltoid",M3.c.deltoid[2])}" alt=""></button>
+  <em class="tri" aria-hidden="true"></em><button class="cd c3" data-go="move"><b>움직임</b><span>${cnt("move")}개</span><svg></svg></button>
+  <em class="tri" aria-hidden="true"></em><button class="cd c4" data-go="all"><b>101문제 도전</b><span>온몸을 전부 섞어서</span><em class="j" aria-hidden="true">101</em></button></div>
+  <div class="conq w"><b class="j">용어 ${T.length}개 중 ${c}개 외웠어요</b><div class="bar"><i style="width:${c/T.length*100}%"></i></div></div>${tabs("home")}<p class="src">뼈, 근육, 움직임 그림 자료: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. 색과 보는 방향을 바꿔 그렸어요.</p></div>`;
+  app.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{kind=x.dataset.go;S.types=kind==="all"?Object.keys(TYPE):[kind];if(kind==="all"){S.n=101;S.parts=Object.keys(PART)}else S.n=40;setup()});
+  if(can)$("cont").onclick=()=>{S={...R.s};draw()};scrollTo(0,0);save()}
+const X=`<svg width="16" height="16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,BK=`<svg width="12" height="20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function setup(){view="setup";const all=kind==="all",big=all&&S.n===101;if(big)S.parts=Object.keys(PART);
+  app.innerHTML=`<div class="scr"><div class="top"><button class="x w" id="bk" aria-label="뒤로">${BK}</button><h2>${all?"101문제 도전":TYPE[kind]}</h2></div>
+  ${all?`<div class="o"><h3>몇 문제 풀까요?</h3><div class="chips">${chips("n",{101:"101문제 도전",40:"40문제만"})}</div></div>`:""}
+  ${big?"":`<div class="o"><h3>부위를 골라주세요! <small>여러 개 돼요</small></h3><div class="chips">${chips("parts",PART,1)}</div></div>`}
+  <div class="o"><h3>이름을 골라주세요!</h3><div class="chips">${chips("kinds",KIND,1)}</div></div>
+  <div class="o"><h3>합격 기준을 골라주세요!</h3><div class="chips">${chips("lv",{basic:"기본 80%",mid:"중급 90%",perfect:"완벽 100%"})}</div></div>
+  <div class="sf" aria-hidden="true">${buddy("happy")}</div><button class="b main go" id="go">시작!</button></div>`;
+  $("bk").onclick=home;$("go").onclick=()=>begin();save()}
+app.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)({home,rec:record,rank})[t.dataset.tab]()});
+app.addEventListener("click",e=>{const c=e.target.closest("[data-set]");if(!c||c.disabled)return;const k=c.dataset.set,v=c.dataset.v;
+  if(Array.isArray(S[k])){const every=Object.keys(FULL[k]);let a=v==="*"?every:full(k)?[v]:S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];S[k]=a.length?a:every} /* 전체에서 하나를 누르면 그것만 골라짐 */ else S[k]=k==="n"?+v:v;const y=scrollY;setup();scrollTo(0,y);const f=app.querySelector(`[data-set="${k}"][data-v="${v}"]`);if(f)f.focus({preventScroll:true})});
+function head(q,t){const K=KIND[q.k];
+  if(q.q==="where")return`<div class="lb">위치 찾기</div><h2><em>${nm(t,q.k)}</em>, 어디에 있을까요?</h2>`;
+  if(q.q==="who")return`<div class="lb">근육 고르기 · ${K}</div><h2><em>${t.k}</em>을 주로 만드는 근육은?</h2>`;
+  if(q.q==="move")return`<div class="lb">움직임 이름 · ${K}</div><h2>노란 부분의 움직임은?</h2>`;
+  if(q.q==="pair")return`<div class="lb">이름 짝 맞추기</div><h2>같은 뼈의 <em>${K} 이름</em>은?</h2>`;
+  return`<div class="lb">${t.oss?"귀 안쪽에 있는 작은 뼈를 크게 그렸어요":t.pic&&t.id!=="hyoid"?"안쪽에 있는 뼈라 비쳐 보이게 그렸어요":spare()}</div><h2>이 ${TYPE[t.type]}의 <em>${K} 이름</em>은?</h2>`}
+const pairOf=(t,k)=>k==="k"?t.h:t.k;
+function hud(txt){const n=R.Q.length,g=10,seg=Array.from({length:g},(_,i)=>{const a=Math.round(i*n/g),z=Math.round((i+1)*n/g),d=R.res.slice(a,z),cur=!R.rev&&R.i>=a&&R.i<z;return`<i class="${cur?"n":d.length?(d.includes("x")?"x":d.includes("r")?"r":"o"):""}"></i>`}).join("");
+  return`<div class="top"><button class="x w" id="out" aria-label="나가기">${X}</button>${txt||`<div class="sg" aria-hidden="true">${seg}</div><div class="pill w">${Math.min(R.i+1,n)} / ${n}</div>`}</div>`}
+const spare=()=>{const s=R.Q.length-need()-lost();return s<0?"합격선 아래! 부활이 필요해요":s===0?"더 틀리면 위험해요!":`${s}개까지 틀려도 합격`};
+const bt=s=>s.replace("Sternocleidomastoid","Sternocleido&shy;mastoid"); /* 답 버튼 글자는 모두 한 크기, 긴 이름은 두 줄 */
+function draw(){
+  clearInterval(timer);if(R.i>=R.Q.length)return R.rev?revive():middle();
+  locked=false;const q=R.Q[R.i],t=by(q.t),solo=q.q==="where"||q.q==="pair"||t.type==="move";
+  app.innerHTML=`<div class="scr play">${hud()}<div class="hd">${head(q,t)}</div><div class="card w"><div class="fig">${q.q==="where"?bodyTap(t,q.c||(q.c=options(t,q.k,"where",4).c)):q.q==="pair"?`<div class="big j">${pairOf(t,q.k)}</div>`:shape(t)}</div>${solo||t.blind||t.oss?"":`<div class="s2">${mini(t)}<span>몸에서의 위치</span></div>`}</div><div id="bot">${q.o?`<div class="ans">${q.o.map(o=>`<button class="b" data-o="${o}">${bt(nm(by(o),q.k))}</button>`).join("")}</div>`:`<div class="tipb">${t.type==="muscle"?"빨간 근육 중에서 맞는 것을 눌러 주세요. 작은 근육은":"맞는 곳을 눌러 주세요. 작은 뼈는"} <b>돋보기</b>를 끌어다 대면 크게 보여요.</div>`}</div></div>`;
+  after();$("out").onclick=home;app.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>answer(x.dataset.o));
+  if($("tapb")){let p=null;$("tapb").addEventListener("pointerdown",e=>p=[e.clientX,e.clientY]);$("tapb").addEventListener("click",e=>{const id=near(...(p||[e.clientX,e.clientY]));if(id)answer(id)});magnifier()}save()}
+/* 돋보기: 끌어다 대면 그 아래를 3.2배로 보여주고, 안쪽을 누르면 그 뼈를 고름 */
+let mag=null;
+function magnifier(){
+  const body=$("tapb"),box=body.closest(".card"),m=document.createElement("div"),bk=document.createElement("button");m.className="mag park";m.setAttribute("aria-label","돋보기");bk.className="b soft back";bk.type="button";bk.textContent="돋보기 제자리로";bk.hidden=true;
+  m.innerHTML=`<div class="gl"><svg class="tapb" preserveAspectRatio="xMidYMid slice">${body.innerHTML}</svg></div><svg class="fr" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(48 50 50)"><rect x="97" y="44.5" width="14" height="11" fill="#8D9196" stroke="#1E1A1A" stroke-width="2.4"/><rect class="hit" x="106" y="41" width="46" height="18" rx="8.5" fill="#6B4232" stroke="#1E1A1A" stroke-width="2.6"/><path d="M143 42.6c5 .6 7.600 3.500 7.600 7.400s-2.600 6.800-7.600 7.400c-3-4-3-10.800 0-14.800z" fill="#432319"/><path d="M114 46h21" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/></g><circle cx="50" cy="50" r="45" fill="none" stroke="#C9CCD0" stroke-width="8"/><circle cx="50" cy="50" r="42.400" fill="none" stroke="#9EA2A8" stroke-width="2.200"/><circle cx="50" cy="50" r="49" fill="none" stroke="#1E1A1A" stroke-width="2.400"/><circle cx="50" cy="50" r="41" fill="none" stroke="#1E1A1A" stroke-width="1.800"/><path d="M9.500 66A44 44 0 0 1 24 15" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><g class="sh"><path d="M21.500 66A33 33 0 0 1 30.500 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="38.500" cy="18.500" r="3.200" fill="#fff"/></g></svg><div class="tip">확대</div>`;box.append(m,bk);
+  const gl=m.querySelector("svg");let x=0,y=0,g=null;
+  const place=()=>{m.style.transform=`translate(${x}px,${y}px)`;if(m.classList.contains("park"))return;const b=box.getBoundingClientRect(),d=m.offsetWidth,c=body.getScreenCTM(),q=new DOMPoint(b.left+x+d/2,b.top+y+d/2).matrixTransform(c.inverse()),w=d*.82/(c.a*3.2);gl.setAttribute("viewBox",`${q.x-w/2} ${q.y-w/2} ${w} ${w}`)};
+  const park=()=>{m.classList.add("park");bk.hidden=true;const d=m.offsetWidth;x=box.clientWidth-d*1.36;y=box.clientHeight-d*1.42;place()};
+  const open=(cx,cy)=>{m.classList.remove("park");bk.hidden=false;const d=m.offsetWidth;x=cx-d/2;y=cy-d/2};
+  m.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();m.setPointerCapture(e.pointerId);m.classList.remove("snap");g={x:e.clientX,y:e.clientY,ox:x,oy:y,go:0}});
+  m.addEventListener("pointermove",e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.go){if(Math.hypot(dx,dy)<7)return;g.go=1;m.classList.add("mv");if(m.classList.contains("park")){const b=box.getBoundingClientRect();open(e.clientX-b.left,e.clientY-b.top);g={x:e.clientX,y:e.clientY,ox:x,oy:y,go:1}}}
+    const d=m.offsetWidth;x=Math.max(-d/2,Math.min(box.clientWidth-d/2,g.ox+e.clientX-g.x));y=Math.max(-d/2,Math.min(box.clientHeight-d/2,g.oy+e.clientY-g.y));place()});
+  m.addEventListener("pointerup",e=>{const z=g;g=null;m.classList.remove("mv");if(!z||z.go)return;if(m.classList.contains("park")){const b=box.getBoundingClientRect(),q=body.getBoundingClientRect();open(q.left-b.left+q.width/2,q.top-b.top+q.height*.12);place();return} // 그냥 누르면 머리 쪽에서 시작
+    const r=m.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width*.41){const id=near(e.clientX,e.clientY);if(id)answer(id)}});
+  m.addEventListener("pointercancel",()=>{g=null;m.classList.remove("mv")});bk.onclick=park;
+  mag={show(id){ // 답을 고른 뒤, 작은 곳이면 정답 자리를 크게 보여줌
+    const els=[...body.querySelectorAll(`[data-t="${id}"]`)],q=els[0].getBBox(),t=by(id),c=body.getScreenCTM(),b=box.getBoundingClientRect(),h=t.type==="bone"?geo(t):q;if(Math.max(h.w||q.width,h.h||q.height)>150)return;const p=new DOMPoint(h.x+(h.w||q.width)/2,h.y+(h.h||q.height)/2).matrixTransform(c);m.classList.add("snap");open(p.x-b.left,p.y-b.top);place()}};
+  park();new ResizeObserver(()=>{if(m.isConnected)m.classList.contains("park")?park():place()}).observe(box)}
+function near(x,y){const at=(a,c)=>{const e=document.elementFromPoint(a,c),g=e&&e.closest&&e.closest(".tapb [data-t]");return g?g.dataset.t:null};let h=at(x,y);if(h)return h;for(const r of[5,10,16])for(let i=0;i<8;i++)if(h=at(x+Math.cos(i*.785)*r,y+Math.sin(i*.785)*r))return h;return null}
+const info=(t,q)=>`<div>${say(t)}</div>${q&&q.q==="who"?`<div>주로 만드는 근육: ${t.ok.map(o=>by(o).k).join(", ")}</div>`:t.info?`<div>${t.info}</div>`:""}`;
+const has=id=>!!(H[id]&&H[id].got);
+function log(id,ok){const h=H[id]=H[id]||{seen:0,miss:0};h.seen++;if(!ok)h.miss++;h.last=ok?1:0;h.st=ok?(h.st||0)+1:0;if(h.st>=2&&!h.got){h.got=1;(R.nw=R.nw||[]).push(id)}} /* 두 번 연속 맞히면 스티커 */
+const star=(s,d,off)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="transform:rotate(${d}deg)" aria-hidden="true"><path d="M50 10 61 37 90 39 68 58 75 87 50 71 25 87 32 58 10 39 39 37z" fill="${off?"#E4DDC8":"#FFC93A"}" stroke="${off?"#E4DDC8":"#FFC93A"}" stroke-width="12" stroke-linejoin="round"/>${off?"":'<path d="M33 42q7-3 10-12" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/>'}</svg>`;
+function sticker(t){ // 동그란 스티커 그림
+  if(t.type==="move")return mvs(t.id);if(window.B3[t.id]){const[x,y,v]=window.BX[t.id];return`<svg class="mv" viewBox="${x} ${y} ${v} ${v}"><image href="${pic("b"+t.id,window.B3[t.id])}" width="600" height="650"/></svg>`}
+  if(t.blind)return`<b class="j">${t.k[0]}</b>`;
+  if(t.type==="muscle"||t.pic){const[w,h,d,x,y,z]=M3.c[t.id],v=Math.max(.3,Math.min(1,z*1.15))*h;return`<svg viewBox="${x*w-v/2} ${y*h-v/2} ${v} ${v}"><image href="${pic("c"+t.id,d)}" width="${w}" height="${h}"/></svg>`}
+  const g=geo(t),v=Math.max(70,Math.min(260,Math.max(g.w,g.h)*1.12)),big=Math.max(g.w,g.h)>240,cx=g.x+g.w/2,cy=big&&t.half?g.y+v/2-14:g.y+g.h/2;return`<svg viewBox="${cx-v/2} ${cy-v/2} ${v} ${v}">${IMG(t.s)}${reg(t.id,"hi")}</svg>`}
+const stk=(t,on)=>`<div class="st ${on?"":"no"}"><div class="k">${on?sticker(t):"?"}</div>${t.k}</div>`;
+function answer(id){
+  if(locked)return;locked=true;const q=R.Q[R.i],t=by(q.t),right=q.a||t.id,ok=id===right;R.res[R.i]=ok?"o":"x";log(t.id,ok);
+  app.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;x.classList.add(x.dataset.o===right?"good":x.dataset.o===id?"wrong":"dim")});
+  const tb=$("tapb");if(tb){app.querySelectorAll(".tapb").forEach(z=>{z.querySelectorAll(`[data-t="${right}"]`).forEach(e=>{e.classList.add("go");e.parentNode.append(e)});if(!ok)z.querySelectorAll(`[data-t="${id}"]`).forEach(e=>e.classList.add("no"))})}
+  sound(ok);R.i++;const wrongTxt=ok?"":q.q==="where"?`거기는 ${by(id).k} 자리예요.`:q.q==="who"?`${by(id).k}은 주로 이 움직임을 만들지 않아요.`:"";
+  const mine=!ok&&q.o&&q.q!=="who"?`<div class="my">고른 답: ${nm(by(id),q.k)}</div>`:"";
+  setTimeout(()=>{if(!$("bot")||R.i===0)return;$("bot").innerHTML=`<div class="fb w ${ok?"ok":"bad"}" role="status"><div class="fh"><div class="f">${buddy(ok?"happy":"sad")}</div><b>${ok?"정답!":"앗, 틀렸어요!"}</b>${mine}</div>${wrongTxt?`<div class="my">${wrongTxt}</div>`:""}${info(t,q)}</div><button class="b main go" id="nx">다음</button>`;
+  $("nx").onclick=draw;$("nx").focus({preventScroll:true});if(tb&&mag)setTimeout(()=>{if(tb.isConnected)mag.show(right)},60)},q.o?420:0);save()}
+/* 패자부활전: 둘 중 하나, 두 번 연속 */
+function middle(){
+  const w=R.res.map((r,i)=>r==="x"?i:-1).filter(i=>i>=0);if(!w.length)return finish();
+  app.innerHTML=`<div class="scr mid"><div class="box w"><div class="f">${buddy("hint")}</div><h2>패자부활전</h2><p>탈락 후보 <b>${w.length}개</b>를 살릴 기회예요.<br>용어마다 두 이름 중 정답을 <b>두 번 연속</b> 맞히면 부활! 한 번에 7초씩 줘요.</p><button class="b main go" id="rv" style="width:100%">살리러 가기</button><button class="b soft" id="sk">건너뛰고 결과 보기</button></div></div>`;
+  $("rv").onclick=()=>{R.rev={w:shuffle(w),i:0,hit:0,k:null};revive()};$("sk").onclick=finish;save()}
+function revive(){
+  clearInterval(timer);const v=R.rev;if(v.i>=v.w.length)return finish();
+  locked=false;const src=R.Q[v.w[v.i]],t=by(src.t),ks=kindsOf(t).filter(k=>k!==v.k),k=(ks.length?pick(ks,1):kindsOf(t))[0],qq=t.blind?"pair":t.type==="move"?"move":"name",o=options(t,k,qq,2);v.k=k;
+  app.innerHTML=`<div class="scr play">${hud(`<div class="pill w">패자부활전 ${v.i+1} / ${v.w.length}</div><div class="pill w ${v.hit?"y":"r"}">${v.hit?"한 번만 더!":"두 번 연속"}</div>`)}<div class="hd">${head({q:qq,k},t).replace(spare(),"둘 중에 골라주세요")}</div><div class="card w"><div class="fig">${qq==="pair"?`<div class="big j">${pairOf(t,k)}</div>`:shape(t)}</div></div><div id="bot"><div class="tb" style="margin-bottom:10px"><i id="ti"></i></div><div class="ans duo">${o.o.map(x=>`<button class="b" data-o="${x}">${bt(nm(by(x),k))}</button>`).join("")}</div></div></div>`;
+  after();$("out").onclick=home;left=7;let last=performance.now();
+  const end=id=>{if(locked)return;locked=true;clearInterval(timer);const ok=id===t.id;sound(ok);app.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;x.classList.add(x.dataset.o===t.id?"good":x.dataset.o===id?"wrong":"dim")});
+    let msg;if(ok&&!v.hit){v.hit=1;msg="좋아요, 한 번 더!"}else if(ok){R.res[v.w[v.i]]="r";v.i++;v.hit=0;v.k=null;msg="부활 성공!"}else{v.i++;v.hit=0;v.k=null;msg=id?"아쉽게 탈락...":"시간 끝! 탈락..."}
+    save();app.querySelector(".hd h2").innerHTML=msg;app.querySelector(".hd .lb").innerHTML=all3(t);const r=R;setTimeout(()=>{if(R===r&&app.querySelector(".duo"))revive()},ok?950:1900)};
+  app.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>end(x.dataset.o));
+  timer=setInterval(()=>{const n=performance.now();if(!document.hidden)left-=(n-last)/1e3;last=n;const e=$("ti");if(!e)return clearInterval(timer);e.style.transform=`scaleX(${Math.max(0,left/7)})`;if(left<=0)end(null)},60);save()}
+addEventListener("keydown",e=>{const o=app.querySelectorAll("[data-o]:not(:disabled)"),i=+e.key-1;if(o[i])o[i].click()});
+/* ── 6. 결과 ── */
+function finish(){
+  clearInterval(timer);const o=R.res.filter(x=>x==="o").length,r=R.res.filter(x=>x==="r").length,n=R.Q.length,ok=o+r>=need();if(!R.done){R.done=true;G++}const w=[...new Set(R.res.map((x,i)=>x!=="o"?R.Q[i].t:0).filter(Boolean))],gone=new Set(R.res.map((x,i)=>x==="x"?R.Q[i].t:0));
+  const pc=(o+r)/n,st=!ok?0:pc>=.9?3:pc>=.8?2:1,nw=[...new Set(R.nw||[])].map(by).filter(Boolean),ray=Array.from({length:16},(_,i)=>{const a=i*.3927,p=x=>`${200+1100*Math.cos(x)} ${250+1100*Math.sin(x)}`;return`<path d="M200 250 L${p(a)} L${p(a+.19)}z"/>`}).join("");
+  app.innerHTML=`<div class="scr end ${ok?"":"no"}"><svg class="ray" viewBox="0 0 400 860" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${ray}</svg><canvas id="cd" width="800" height="1000" hidden></canvas>
+  <div class="f">${buddy(ok?"happy":"hint")}</div><div class="sts">${star(74,-12,st<1)}${star(98,0,st<3)}${star(74,12,st<2)}</div><h2>${ok?"최종 합격!":"조금만 더!"}</h2><p class="j">${n}문제 중 ${o+r}개 맞혔어요</p><p class="sm">${ok?`${LV[R.s.lv].n} 기준 ${LV[R.s.lv].pass}% 통과`:`합격선까지 ${need()-o-r}개 부족했어요`}${r?` · 부활 ${r}개`:""}</p>
+  ${nw.length?`<div class="w nw"><div class="k">${sticker(nw[0])}</div><div><b class="j">${nw[0].k} 스티커${nw.length>1?` 외 ${nw.length-1}개`:""}</b><span>두 번 연속 맞혀서 받았어요</span></div></div>`:""}
+  <div class="sv4 ${w.length?"":"o"}"><button class="b hot go" id="ag">한 판 더!</button>${w.length?`<button class="b soft" id="rw">틀린 ${w.length}개만 다시</button>`:""}<button class="b soft" id="sh">결과 카드 저장</button><button class="b soft" id="ho">처음으로</button></div>
+  ${w.length?`<div class="sec w"><h3>이번에 틀린 용어</h3><ul class="ls">${w.map(id=>`<li><span>${all3(by(id))}</span><em class="${gone.has(id)?"n":"y"}">${gone.has(id)?"탈락":"부활"}</em></li>`).join("")}</ul></div>`:""}</div>`;
+  document.fonts.ready.then(()=>paint(o,r,n,ok));$("ho").onclick=home;$("ag").onclick=()=>{S={...R.s};begin()};if($("rw"))$("rw").onclick=()=>{S={...R.s};begin(w)};$("sh").onclick=share;scrollTo(0,0);save()}
+function paint(o,r,n,ok){const c=$("cd").getContext("2d"),J='"JuaSub",sans-serif',X=(t,y,s,f,col)=>{c.font=`${s}px ${f||J}`;c.fillStyle=col||"#17324D";let z=s;while(c.measureText(t).width>700&&z>18)c.font=`${--z}px ${f||J}`;c.fillText(t,400,y)};
+  const g=c.createLinearGradient(0,0,0,1000);g.addColorStop(0,ok?"#BDE4FA":"#F9D5DC");g.addColorStop(1,"#fff");c.fillStyle=g;c.fillRect(0,0,800,1000);c.textAlign="center";X("바디101",110,64);X(scope(R.s),158,27,"sans-serif","#48637D");
+  X(`${o+r}/${n}`,610,200,J,ok?"#1273BC":"#BE2F4A");X(ok?`${LV[R.s.lv].n} 난이도 합격!`:`합격선까지 ${need()-o-r}개 부족`,690,50);X(`한 번에 합격 ${o}개 · 부활 ${r}개 · 탈락 ${n-o-r}개`,758,29,"sans-serif","#48637D");
+  const w=680/n;R.res.forEach((x,i)=>{c.fillStyle={o:"#5CC394",x:"#F0798D",r:"#F2B23A"}[x];c.fillRect(60+i*w,810,Math.max(2,w-3),26)});X(`지금까지 용어 ${conquered()}개 정복`,915,40);
+  const im=new Image();im.onload=()=>c.drawImage(im,275,185,250,163*250/250*1.0);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(buddy(ok?"happy":"sad").replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="312"'))}
+function share(){$("cd").toBlob(async bl=>{const f=new File([bl],"바디101_결과.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[f],title:"바디101"});return}catch(e){if(e.name==="AbortError")return}}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();$("sh").textContent="저장했어요!"})}
+let sf="muscle";
+function record(){view="rec";clearInterval(timer);let sure=0;const COL={H:"#5DB2EE",T:"#54C596",U:"#FF8A5C",L:"#F3BE2E"},bad=T.filter(t=>H[t.id]&&H[t.id].miss&&H[t.id].last!==1).sort((a,c)=>H[c.id].miss-H[a.id].miss),
+  rows=Object.entries(PART).map(([p,v])=>{const a=T.filter(t=>t.p===p),c=Math.round(a.filter(t=>H[t.id]&&H[t.id].last===1).length/a.length*100);return`<div class="row w"><b class="j">${v}</b><div class="bar"><i style="width:${c}%;background:${COL[p]}"></i></div><u class="j">${c}%</u></div>`}).join(""),
+  L=T.filter(t=>t.type===sf),on=L.filter(t=>has(t.id)),off=L.filter(t=>!has(t.id));
+  app.innerHTML=`<div class="scr"><div class="top"><h2 class="tt">내 성취도</h2><div class="pill w">${conquered()} / ${T.length}</div></div>${rows}
+  <div class="top"><h2 class="t3">모은 스티커</h2><div class="pill w">${T.filter(t=>has(t.id)).length}장</div></div><div class="chips sc">${Object.entries(TYPE).map(([k,v])=>`<button class="chip" data-sf="${k}" aria-pressed="${sf===k}">${v}</button>`).join("")}</div>
+  <p class="sm">같은 용어를 두 번 연속 맞히면 스티커가 생겨요.</p><div class="stks">${on.map(t=>stk(t,1)).join("")}${off.map(t=>stk(t,0)).join("")}</div>
+  ${bad.length?`<div class="sec w"><h3>아직 못 외운 용어 ${bad.length}개</h3><ul class="ls">${bad.slice(0,5).map(t=>`<li><span>${all3(t)}</span><em class="n">${H[t.id].miss}번 틀림</em></li>`).join("")}</ul><button class="b main" id="pr" style="width:100%;margin-top:14px">이것만 풀기</button></div>`:""}
+  <button class="lnk" id="dl">기록 지우기</button>${tabs("rec")}</div>`;
+  app.querySelectorAll("[data-sf]").forEach(x=>x.onclick=()=>{sf=x.dataset.sf;const y=scrollY;record();scrollTo(0,y)});if(bad.length)$("pr").onclick=()=>begin(shuffle(bad.map(t=>t.id)).slice(0,40));$("dl").onclick=()=>{if(!sure){sure=1;$("dl").textContent="정말 지울까요? 스티커도 사라져요. 한 번 더 누르면 지워져요";return}H={};R=null;G=0;home()}}
+function rank(){view="rank";clearInterval(timer);app.innerHTML=`<div class="scr"><div class="top"><h2 class="tt">친구 순위</h2></div><div class="soon w"><div class="f">${buddy("hint")}</div><h2>준비하고 있어요</h2><p>친구와 같은 방 번호를 넣으면<br>외운 용어 수로 순위를 겨룰 수 있게 돼요.</p></div><div class="row w me"><b class="j">나</b><div class="bar"><i style="width:${conquered()/T.length*100}%;background:#2A8EDB"></i></div><u class="j">${conquered()}개</u></div>${tabs("rank")}</div>`}
+let ac;function sound(ok){sfx(ok?"good":"bad")}
+(function tick(now){document.querySelectorAll("[data-mv]").forEach(el=>{const m=mvm(el.dataset.mv),z=el.closest(".mu")?1500:2600,c=((now||0)%z)/z,round=m.b===16,p=still.matches?(round?.4:1):round?c:c<.12?0:c<.6?(c-.12)/.48:1,i=Math.round(m.a+(m.b-m.a)*(round?p*.999:p*p*(3-2*p))),g=el.lastElementChild,b=mvf(MV.s[m.s],i);if(!g)return;if(el._b!==b){el._b=b;g.firstElementChild.setAttribute("viewBox",b)}g.setAttribute("opacity",round||still.matches||c<.92?1:(1-c)*12)});requestAnimationFrame(tick)})();
+if(R&&(!R.Q||!R.Q.every(q=>by(q.t)&&(!q.o||q.o.every(by))&&(!q.c||q.c.every(by))&&(q.q!=="where"||!(by(q.t).pic||by(q.t).blind))&&(q.q!=="pair"||by(q.t).blind))))R=null;
+img.onload=()=>home();img.src=url;window.__b={get R(){return R},get H(){return H},by,T,geo,has};
+})();
+</script></body></html>
